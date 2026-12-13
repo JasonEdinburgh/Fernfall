@@ -1,0 +1,30 @@
+Fernfall Horizons · Vista
+
+Extract the player ZIP, then double-click Fernfall-Vista.html.
+If you downloaded the source, see README.md for build instructions.
+You can also open it in a browser with WebGL 2 and hardware acceleration.
+The one HTML file includes the game, graphics and sounds. It works offline.
+
+Try it on your computer
+
+1. Click the gear in the corner.
+2. Choose High and click Test flight. After a short warm-up, the camera
+   flies over Pine valley for eight seconds and returns to your spot.
+3. Note the GPU name if shown, resolution and average FPS. You can take
+   a screenshot of the settings panel to compare with another computer.
+4. Try Ultra for more trees and plants. If it's choppy, choose High or
+   Performance. To try your own mix, move the sliders.
+
+Explore
+
+Drag to look around. Move with WASD. Hold Shift to speed up.
+Press F to fly, Space to rise and C to descend.
+Press M to find places on the map. Try Glacier peaks or Pine valley.
+Press E to build and dig. Ctrl+Z undoes your last change.
+F3 shows or hides the frame rate.
+
+Keep your world
+
+Use the gear and choose Save a playable copy before closing.
+Open the downloaded HTML next time to continue building.
+Keep earlier files if you want to go back. Graphics reset on launch.

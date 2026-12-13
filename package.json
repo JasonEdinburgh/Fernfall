@@ -1,0 +1,21 @@
+{
+  "name": "fernfall-vista",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node terrain-test.mjs && node depth-test.mjs && node test.mjs && node test.mjs mobile && node forest-test.mjs && node water-test.mjs",
+    "test:flight": "node vista-test.mjs && node vista-test.mjs touch",
+    "phone": "node phone.mjs --lan"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0"
+  }
+}

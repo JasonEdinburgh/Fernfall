@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+
+# These three inputs are embedded verbatim by build.mjs. Preserve the bytes
+# of the original Vista build on every platform.
+src/island.js -text whitespace=trailing-space,space-before-tab,cr-at-eol
+src/style.css -text whitespace=trailing-space,space-before-tab,cr-at-eol
+src/index.html -text whitespace=trailing-space,space-before-tab,cr-at-eol

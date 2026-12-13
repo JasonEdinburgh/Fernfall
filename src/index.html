@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fernfall Horizons · Vista</title>
+<script>
+@config
+</script>
+<style>@css</style></head>
+<body>
+<canvas id="world" aria-label="Explore Fernfall Horizons · Vista. Drag to look, WASD to move, F to fly, E to sculpt, M to travel."></canvas>
+<div id="shade"></div>
+<div id="fps" aria-label="Frames per second"><b>–</b> FPS</div>
+<div id="brand"><h1>Fernfall</h1><p>Horizons</p></div>
+<nav id="tips" aria-label="Controls">
+  <button id="move" title="WASD or arrows to move"><kbd>WASD</kbd> Move</button>
+  <button id="look" title="Drag to look or double-click to lock the mouse"><kbd>Mouse</kbd> Look</button>
+  <button id="fly"><kbd>F</kbd><span>Fly</span></button>
+  <button id="sculpt"><kbd>E</kbd><span>Sculpt</span></button>
+</nav>
+<div id="options">
+  <button id="openAtlas" class="disc" title="World atlas (M)" aria-label="World atlas">
+    <svg viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Z M8 3v15m8-12v15"/></svg>
+  </button>
+  <button id="sound" class="disc" title="Turn on island sounds" aria-label="Island sounds" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path id="silent" d="m16 10 5 5m0-5-5 5"/><path id="loud" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+  </button>
+  <button id="menu" class="disc" title="Settings & controls (Esc)" aria-label="Settings and controls">
+    <svg viewBox="0 0 24 24"><path d="M10 3 10.6 1.8h2.8L14 4l2 .85 2-.95 2.1 2.1-.94 2 .84 2 2.2.6v2.8L20 14l-.84 2 .94 2-2.1 2.1-2-.95-2 .85-.6 2.2h-2.8L10 20l-2-.85-2 .95L3.9 18l.94-2L4 14l-2.2-.6v-2.8L4 10l.84-2-.94-2L6 3.9l2 .95L10 4Z"/><circle cx="12" cy="12" r="3.6"/></svg>
+  </button>
+</div>
+<div id="stick" class="touch"><i></i></div>
+<div id="lift" class="touch"><button class="disc" id="up" aria-label="Jump or rise">↑</button><button class="disc" id="down" aria-label="Descend" hidden>↓</button></div>
+<div id="brush" hidden>
+  <button id="dig" aria-pressed="true">Dig</button><button id="build" aria-pressed="false">Build</button>
+  <label><span id="size">2 m</span><input id="radius" type="range" min=".5" max="9" step=".5" value="2" aria-label="Brush radius"></label>
+  <button id="undo" aria-label="Undo edit" title="Undo (Ctrl Z)">↶</button>
+  <button id="done">Done</button>
+</div>
+<div id="aim" hidden></div>
+<div id="message" role="status"></div>
+<dialog id="settings">
+  <button class="disc" aria-label="Close settings" id="close">×</button>
+  <h2>World settings</h2>
+  <div class="columns">
+    <section class="graphics" aria-label="Graphics settings">
+      <label class="preset"><span>Graphics <small id="reach"></small></span><select id="quality">
+        <option value="auto">Automatic</option><option value="eco">Performance</option><option value="fine">High</option><option value="ultra">Ultra</option><option value="custom" disabled>Custom</option>
+      </select></label>
+      <label class="distance"><span>View distance <output id="horizonValue" for="horizon"></output></span><input id="horizon" type="range" aria-label="View distance"></label>
+      <label class="distance"><span>Individual trees <output id="treesValue" for="trees"></output></span><input id="trees" type="range" aria-label="Individual tree distance"></label>
+      <label class="distance"><span>Detailed branches <output id="nearValue" for="near"></output></span><input id="near" type="range" aria-label="Detailed branch distance"></label>
+      <label class="distance"><span>Grass &amp; shrubs <output id="lowValue" for="low"></output></span><input id="low" type="range" aria-label="Grass and shrub distance"></label>
+      <label>Ground cover<select id="density"><option value="1">Standard</option><option value="1.5">Lush</option><option value="2">Dense</option></select></label>
+      <label>Reflections &amp; fine shading<input id="effects" type="checkbox"></label>
+      <label><span>Show frame rate <small class="shortcut">F3</small></span><input id="showFps" type="checkbox" checked></label>
+    </section>
+    <section class="play" aria-label="Play and test">
+      <div id="hardware">
+        <div class="readings"><span id="device"></span><span id="resolution"></span></div>
+        <div id="result" role="status" hidden></div>
+        <button id="runFlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></svg>Test flight <span>8 s</span></button>
+      </div>
+      <label>Look sensitivity<input id="sensitivity" type="range" min="0.35" max="2" step=".05" value="1"></label>
+      <details><summary>How to play</summary>
+      <p id="controls">Drag to look around or double-click for mouse capture. Press Esc to release. Press M for the world atlas. Use WASD to move, Shift to hurry and Space to jump. In flight, Space rises and C descends.</p>
+      </details>
+      <button id="last" hidden>Fly to last edit</button>
+      <button id="home">Return to the overlook</button>
+      <button id="save">Save a playable copy</button>
+      <p class="saveHint">Save before closing to keep your land changes. Graphics start on Automatic each time.</p>
+    </section>
+  </div>
+  <button id="resume">Back to the world</button>
+</dialog>
+<dialog id="trial" aria-label="Pine valley test flight">
+  <div><span id="trialText">Preparing flight…</span><button id="stopFlight">Cancel</button></div>
+  <progress id="flightProgress" max="8" value="0" aria-label="Flight progress"></progress>
+</dialog>
+<div id="loading" role="status"><h2>Fernfall</h2><p>Growing the world…</p></div>
+<!-- Third-party notices
+@license
+-->
+<script>@js</script>
+</body></html>
